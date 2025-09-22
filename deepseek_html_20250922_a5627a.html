@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimplTube</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background-color: #fff;
+            padding: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: #ff0000;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .auth-section {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .btn-primary {
+            background-color: #065fd4;
+            color: white;
+        }
+        
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            width: 200px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            margin-right: 20px;
+        }
+        
+        .content {
+            flex-grow: 1;
+        }
+        
+        .video-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .comments-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 4px;
+        }
+        
+        .comment {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-comment {
+            color: gold;
+            font-weight: bold;
+        }
+        
+        .senior-admin-comment {
+            color: green;
+            font-weight: bold;
+        }
+        
+        .user-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            font-size: 12px;
+        }
+        
+        .verified-badge {
+            color: #065fd4;
+        }
+        
+        .musician-badge {
+            color: #ff9900;
+        }
+        
+        .rank-badge {
+            background: linear-gradient(45deg, #ffd700, #fff8a0);
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+        
+        .official-rank {
+            background: linear-gradient(45deg, #00ffff, #a0fffa);
+            color: #000;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            width: 400px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .profile-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .stream-chat {
+            border: 1px solid #ddd;
+            height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">SimplTube</div>
+            <div class="auth-section">
+                <span id="user-info"></span>
+                <button id="login-btn" class="btn btn-primary">Войти</button>
+                <button id="logout-btn" class="btn" style="display: none;">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <aside class="sidebar">
+            <h3>Меню</h3>
+            <ul>
+                <li><a href="#" id="nav-home">Главная</a></li>
+                <li><a href="#" id="nav-profile">Мой профиль</a></li>
+                <li><a href="#" id="nav-stream">Стримы</a></li>
+                <li><a href="#" id="nav-premieres">Премьеры</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div id="home-page">
+                <div class="video-container">
+                    <h2>Популярные видео</h2>
+                    <p>Здесь будут отображаться видео...</p>
+                </div>
+                
+                <div class="comments-section">
+                    <h3>Комментарии</h3>
+                    <div id="comments-list">
+                        <!-- Комментарии будут загружаться здесь -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="profile-page" style="display: none;">
+                <div class="video-container">
+                    <h2>Мой профиль</h2>
+                    <div id="profile-info">
+                        <!-- Информация о профиле -->
+                    </div>
+                    <div>
+                        <h3>Мои песни</h3>
+                        <button id="add-song-btn" class="btn btn-primary">Добавить песню</button>
+                        <ul id="songs-list"></ul>
+                    </div>
+                    <div>
+                        <h3>Заявка на верификацию</h3>
+                        <p>Подписчиков: <span id="subscribers-count">0</span>/5</p>
+                        <button id="request-verification" class="btn btn-primary" disabled>Подать заявку</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stream-page" style="display: none;">
+                <div class="video-container">
+                    <h2>Прямой эфир</h2>
+                    <div style="background: #000; height: 400px; color: white; display: flex; justify-content: center; align-items: center;">
+                        Трансляция будет здесь
+                    </div>
+                    <div class="stream-chat">
+                        <div id="chat-messages"></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <input type="text" id="chat-message" placeholder="Введите сообщение...">
+                        <button id="send-chat-btn" class="btn btn-primary">Отправить</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="premiere-page" style="display: none;">
+                <div class="video-container">
+                    <h2>Предстоящие премьеры</h2>
+                    <p>Скоро здесь появятся премьеры...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальное окно входа -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Вход в аккаунт</h2>
+            <div class="form-group">
+                <label for="login-username">Имя пользователя</label>
+                <input type="text" id="login-username">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password">
+            </div>
+            <button id="login-submit" class="btn btn-primary">Войти</button>
+            <button id="register-btn" class="btn">Зарегистрироваться</button>
+            <button id="close-login" class="btn" style="float: right;">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <h2>Регистрация</h2>
+            <div class="form-group">
+                <label for="register-username">Имя пользователя</label>
+                <input type="text" id="register-username">
+            </div>
+            <div class="form-group">
+                <label for="register-password">Пароль</label>
+                <input type="password" id="register-password">
+            </div>
+            <div class="form-group">
+                <label for="register-color">Цвет профиля</label>
+                <input type="color" id="register-color" value="#ff0000">
+            </div>
+            <button id="register-submit" class="btn btn-primary">Зарегистрироваться</button>
+            <button id="close-register" class="btn" style="float: right;">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // База данных в localStorage
+        const DB_KEYS = {
+            USERS: 'simpltube_users',
+            CURRENT_USER: 'simpltube_current_user',
+            COMMENTS: 'simpltube_comments',
+            SONGS: 'simpltube_songs'
+        };
+
+        // Инициализация данных
+        function initDatabase() {
+            if (!localStorage.getItem(DB_KEYS.USERS)) {
+                // Создаем начальных пользователей (админов)
+                const users = [
+                    {
+                        id: 1,
+                        username: 'admin',
+                        password: 'admin123',
+                        color: '#ff0000',
+                        role: 'admin',
+                        subscribers: 100,
+                        isVerified: true
+                    },
+                    {
+                        id: 2,
+                        username: 'senior_admin',
+                        password: 'admin123',
+                        color: '#00ff00',
+                        role: 'senior_admin',
+                        subscribers: 200,
+                        isVerified: true
+                    }
+                ];
+                localStorage.setItem(DB_KEYS.USERS, JSON.stringify(users));
+            }
+
+            if (!localStorage.getItem(DB_KEYS.COMMENTS)) {
+                localStorage.setItem(DB_KEYS.COMMENTS, JSON.stringify([]));
+            }
+
+            if (!localStorage.getItem(DB_KEYS.SONGS)) {
+                localStorage.setItem(DB_KEYS.SONGS, JSON.stringify([]));
+            }
+        }
+
+        // Работа с пользователями
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(DB_KEYS.USERS) || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(DB_KEYS.USERS, JSON.stringify(users));
+        }
+
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem(DB_KEYS.CURRENT_USER) || 'null');
+        }
+
+        function setCurrentUser(user) {
+            localStorage.setItem(DB_KEYS.CURRENT_USER, JSON.stringify(user));
+        }
+
+        function getComments() {
+            return JSON.parse(localStorage.getItem(DB_KEYS.COMMENTS) || '[]');
+        }
+
+        function saveComments(comments) {
+            localStorage.setItem(DB_KEYS.COMMENTS, JSON.stringify(comments));
+        }
+
+        function getSongs() {
+            return JSON.parse(localStorage.getItem(DB_KEYS.SONGS) || '[]');
+        }
+
+        function saveSongs(songs) {
+            localStorage.setItem(DB_KEYS.SONGS, JSON.stringify(songs));
+        }
+
+        // Функции для работы с UI
+        function updateUI() {
+            const user = getCurrentUser();
+            const userInfoEl = document.getElementById('user-info');
+            const loginBtn = document.getElementById('login-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (user) {
+                userInfoEl.innerHTML = `
+                    Привет, <span style="color: ${user.color}">${user.username}</span>
+                    ${user.isVerified ? '<span class="verified-badge">✓</span>' : ''}
+                    ${getUserSongs(user.id).length >= 3 ? '<span class="musician-badge">♫</span>' : ''}
+                `;
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+            } else {
+                userInfoEl.textContent = '';
+                loginBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'none';
+            }
+
+            // Обновляем страницу профиля если она открыта
+            if (document.getElementById('profile-page').style.display !== 'none') {
+                loadProfilePage();
+            }
+
+            // Загружаем комментарии
+            loadComments();
+        }
+
+        function loadProfilePage() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const profileInfoEl = document.getElementById('profile-info');
+            const subscribersCountEl = document.getElementById('subscribers-count');
+            const requestVerificationBtn = document.getElementById('request-verification');
+            const songsListEl = document.getElementById('songs-list');
+
+            // Информация о профиле
+            profileInfoEl.innerHTML = `
+                <p>Имя пользователя: <span style="color: ${user.color}">${user.username}</span></p>
+                <p>Роль: ${getRoleDisplayName(user.role)}</p>
+                <p>Ранг: ${getUserRank(user)}</p>
+            `;
+
+            // Подписчики и верификация
+            subscribersCountEl.textContent = user.subscribers || 0;
+            if ((user.subscribers || 0) >= 5 && !user.isVerified) {
+                requestVerificationBtn.disabled = false;
+            }
+
+            // Список песен
+            const userSongs = getUserSongs(user.id);
+            songsListEl.innerHTML = '';
+            userSongs.forEach(song => {
+                const li = document.createElement('li');
+                li.textContent = song.title;
+                songsListEl.appendChild(li);
+            });
+        }
+
+        function getUserSongs(userId) {
+            const songs = getSongs();
+            return songs.filter(song => song.userId === userId);
+        }
+
+        function getRoleDisplayName(role) {
+            switch(role) {
+                case 'admin': return 'Администратор';
+                case 'senior_admin': return 'Старший администратор';
+                default: return 'Пользователь';
+            }
+        }
+
+        function getUserRank(user) {
+            if (user.isVerified) {
+                return '<span class="rank-badge official-rank">Официальный аккаунт</span>';
+            }
+            
+            if (getUserSongs(user.id).length >= 3) {
+                return '<span class="rank-badge">Музыкант</span>';
+            }
+            
+            return 'Обычный пользователь';
+        }
+
+        function loadComments() {
+            const comments = getComments();
+            const commentsListEl = document.getElementById('comments-list');
+            commentsListEl.innerHTML = '';
+
+            comments.forEach(comment => {
+                const commentEl = document.createElement('div');
+                commentEl.className = 'comment';
+                
+                // Определяем класс в зависимости от роли
+                if (comment.role === 'admin') {
+                    commentEl.classList.add('admin-comment');
+                } else if (comment.role === 'senior_admin') {
+                    commentEl.classList.add('senior-admin-comment');
+                }
+                
+                commentEl.innerHTML = `
+                    <strong style="color: ${comment.color}">${comment.username}</strong>
+                    ${comment.isVerified ? '<span class="verified-badge">✓</span>' : ''}
+                    ${getUserSongs(comment.userId).length >= 3 ? '<span class="musician-badge">♫</span>' : ''}
+                    <p>${comment.text}</p>
+                `;
+                commentsListEl.appendChild(commentEl);
+            });
+        }
+
+        function addComment(text) {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const comments = getComments();
+            comments.push({
+                id: Date.now(),
+                userId: user.id,
+                username: user.username,
+                color: user.color,
+                role: user.role,
+                isVerified: user.isVerified,
+                text: text,
+                timestamp: new Date()
+            });
+
+            saveComments(comments);
+            loadComments();
+        }
+
+        // Обработчики событий
+        document.getElementById('login-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').style.display = 'flex';
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            setCurrentUser(null);
+            updateUI();
+        });
+
+        document.getElementById('close-login').addEventListener('click', () => {
+            document.getElementById('login-modal').style.display = 'none';
+        });
+
+        document.getElementById('close-register').addEventListener('click', () => {
+            document.getElementById('register-modal').style.display = 'none';
+        });
+
+        document.getElementById('register-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').style.display = 'none';
+            document.getElementById('register-modal').style.display = 'flex';
+        });
+
+        document.getElementById('login-submit').addEventListener('click', () => {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const users = getUsers();
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                setCurrentUser(user);
+                updateUI();
+                document.getElementById('login-modal').style.display = 'none';
+            } else {
+                alert('Неверное имя пользователя или пароль');
+            }
+        });
+
+        document.getElementById('register-submit').addEventListener('click', () => {
+            const username = document.getElementById('register-username').value;
+            const password = document.getElementById('register-password').value;
+            const color = document.getElementById('register-color').value;
+
+            if (!username || !password) {
+                alert('Заполните все поля');
+                return;
+            }
+
+            const users = getUsers();
+            if (users.find(u => u.username === username)) {
+                alert('Пользователь с таким именем уже существует');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                username,
+                password,
+                color,
+                role: 'user',
+                subscribers: 0,
+                isVerified: false
+            };
+
+            users.push(newUser);
+            saveUsers(users);
+            setCurrentUser(newUser);
+            updateUI();
+            document.getElementById('register-modal').style.display = 'none';
+        });
+
+        document.getElementById('nav-home').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('profile-page').style.display = 'none';
+            document.getElementById('stream-page').style.display = 'none';
+            document.getElementById('premiere-page').style.display = 'none';
+        });
+
+        document.getElementById('nav-profile').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!getCurrentUser()) {
+                alert('Войдите в аккаунт чтобы просмотреть профиль');
+                return;
+            }
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('profile-page').style.display = 'block';
+            document.getElementById('stream-page').style.display = 'none';
+            document.getElementById('premiere-page').style.display = 'none';
+            loadProfilePage();
+        });
+
+        document.getElementById('nav-stream').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('profile-page').style.display = 'none';
+            document.getElementById('stream-page').style.display = 'block';
+            document.getElementById('premiere-page').style.display = 'none';
+        });
+
+        document.getElementById('nav-premieres').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('profile-page').style.display = 'none';
+            document.getElementById('stream-page').style.display = 'none';
+            document.getElementById('premiere-page').style.display = 'block';
+        });
+
+        document.getElementById('add-song-btn').addEventListener('click', () => {
+            const title = prompt('Введите название песни:');
+            if (title) {
+                const user = getCurrentUser();
+                const songs = getSongs();
+                songs.push({
+                    id: Date.now(),
+                    userId: user.id,
+                    title: title
+                });
+                saveSongs(songs);
+                loadProfilePage();
+                updateUI();
+            }
+        });
+
+        document.getElementById('request-verification').addEventListener('click', () => {
+            const users = getUsers();
+            const currentUser = getCurrentUser();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].isVerified = true;
+                saveUsers(users);
+                setCurrentUser(users[userIndex]);
+                updateUI();
+                alert('Заявка на верификацию подана! Ваш аккаунт теперь верифицирован.');
+            }
+        });
+
+        document.getElementById('send-chat-btn').addEventListener('click', () => {
+            const messageInput = document.getElementById('chat-message');
+            const message = messageInput.value.trim();
+            
+            if (message) {
+                addComment(message);
+                messageInput.value = '';
+            }
+        });
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            initDatabase();
+            updateUI();
+            
+            // Добавляем несколько тестовых комментариев от админов
+            const comments = getComments();
+            if (comments.length === 0) {
+                const users = getUsers();
+                const admin = users.find(u => u.role === 'admin');
+                const seniorAdmin = users.find(u => u.role === 'senior_admin');
+                
+                if (admin) {
+                    comments.push({
+                        id: 1,
+                        userId: admin.id,
+                        username: admin.username,
+                        color: admin.color,
+                        role: admin.role,
+                        isVerified: admin.isVerified,
+                        text: 'Привет! Я администратор этого канала.',
+                        timestamp: new Date()
+                    });
+                }
+                
+                if (seniorAdmin) {
+                    comments.push({
+                        id: 2,
+                        userId: seniorAdmin.id,
+                        username: seniorAdmin.username,
+                        color: seniorAdmin.color,
+                        role: seniorAdmin.role,
+                        isVerified: seniorAdmin.isVerified,
+                        text: 'Добро пожаловать на наш сайт!',
+                        timestamp: new Date()
+                    });
+                }
+                
+                saveComments(comments);
+                loadComments();
+            }
+        });
+    </script>
+</body>
+</html>
